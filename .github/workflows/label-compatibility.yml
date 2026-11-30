@@ -1,0 +1,26 @@
+name: Label compatibility reports
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    if: >-
+      !contains(github.event.issue.labels.*.name, 'compatibility') &&
+      (
+        startsWith(github.event.issue.title, 'Compatibility:') ||
+        startsWith(github.event.issue.title, 'Compatibility report:') ||
+        contains(github.event.issue.body, '## App Compatibility Report') ||
+        contains(github.event.issue.body, '## Installed App Versions & RTL Compatibility Summary')
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - name: Add compatibility label
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER/labels" -f "labels[]=compatibility"

@@ -1,53 +1,42 @@
 # AI Desktop RTL Companion
 
-<!-- Public releases repository: installers, user guide and problem reports.
-     The source code is kept in a private repository. -->
+<!-- Public releases repository: installers, user guide and problem reports. -->
 
-**Persian / Farsi and Arabic RTL for desktop AI apps on Windows:
-ChatGPT, Claude, Antigravity, Hermes, OpenCode, Cline and T3 Code.**
+**Persian / Farsi and Arabic RTL for desktop AI apps on Windows and Web/PWA:
+ChatGPT, Claude, Antigravity, Hermes, OpenCode, Cline, T3 Code, and Gemini.**
 
-A Windows tray app that makes Persian (Farsi) and other right-to-left text read
-correctly in desktop AI chat apps: paragraphs and lists get the right
-direction, and English words, units (`4 mm²`, `12.5 bar`) and code such as
-`List<T*>` keep their order inside Persian sentences.
+A Windows tray app (with a bundled MV3 Browser Extension for Chrome, Edge, and Firefox) that makes Persian (Farsi) and other right-to-left text read correctly in AI chat apps: paragraphs, tables, Markdown code boxes, and lists get the right direction, while English words, links, units (`4 mm²`, `12.5 bar`), and code such as `List<T*>` keep their order inside Persian sentences. Includes 3 UI themes (**Obsidian Indigo**, **Midnight Teal**, **Daylight Pearl**) and a 3-language interface (**English**, **فارسی**, **العربية**).
 
 راهنمای فارسی: [README.fa.md](README.fa.md)
 
 If this tool helps you, please give this repository a ⭐ Star (top right of this page) so other Persian and Arabic speakers can find it.
 
-> **Status: pre-release (v0.3.0-alpha18).** Every app below was tested in
-> real use, but only on one Windows PC. Please report anything that does not
-> work (tray menu → *app* → **Report a problem...**).
+> **Status: v0.3.1.** Every app below was tested in real use on Windows 11. Please report anything that does not work (tray menu → *app* → **Report a problem...**).
 
 ## Supported apps
 
 | App | Install type that was tested | Last tested version | Notes |
 |---|---|---|---|
-| ChatGPT | Microsoft Store | 26.1106.51428 | |
-| Claude | Microsoft Store | 5.1231.2 | Needs one click in Claude per session (below) |
-| Antigravity | Per-user installer | 2.23.1 | |
-| Hermes | Built from source | 0.23.0 | **Experimental**: the official installer's path is not yet verified |
-| OpenCode Desktop | Per-user installer | 2.2.6 | |
+| ChatGPT | Microsoft Store | 26.1201.5006.0 | Includes normal chats and ChatGPT Dot |
+| Claude | Microsoft Store | 18.35363.2.0 | Needs one click in Claude per session (below) |
+| Antigravity | Per-user installer | 2.38.0.0 | |
+| Hermes | Built from source | 0.23.5 | **Experimental**: the official installer's path is not yet verified |
+| OpenCode Desktop | Per-user installer | 2.4.1.0 | Official GUI plugin (`ai-desktop-rtl-opencode`) |
 | Cline Desktop | Per-user installer | 0.0.49 | Needs Windows UAC on (below) |
-| T3 Code | Per-user installer | 0.1.9 | **Experimental**; see the security note below |
+| T3 Code | Per-user installer | 0.1.13.0 | **Experimental**; see the security note below |
 
-Besides the tested
-install folders, the companion also looks in *Program Files*, in the app's
-entry in Windows *Installed apps* and at the running app. If an app is still
-"not found", choose *app → Set app location...* in the tray menu and pick its
-exe (the publisher is checked). Gemini Desktop is not supported: it refuses to start with a
-debugging port, and the companion does not work around that.
+Besides the tested install folders, the companion also looks in *Program Files*, in the app's entry in Windows *Installed apps* and at the running app. If an app is still "not found", choose *app → Set app location...* in the tray menu and pick its exe (the publisher is checked).
+
+**Web / PWA (Chrome, Edge & Firefox):** The bundled Manifest V3 **Browser Extension** (`BrowserExtension\` / `AI-Desktop-RTL-BrowserExtension-v<version>.zip`) adds RTL, BiDi isolation, Vazirmatn font, and sidebar RTL to **Gemini (`gemini.google.com`)**, **ChatGPT (`chatgpt.com`)**, and **Claude (`claude.ai`)** in browser tabs and standalone PWA windows. (Gemini Desktop refuses to start with a debugging port and is intentionally not modified.)
 
 ## Download and install
 
-From the [Releases](https://github.com/ehsanpazoki-lab/Persian-Farsi-Arabic-RTL-AI-Desktop-Releases/releases) page, download **one** of:
+From the [Releases](https://github.com/ehsanpazoki-lab/Persian-Farsi-Arabic-RTL-AI-Desktop-Releases/releases) page, download:
 
-- `AI-Desktop-RTL-Companion-Setup-v<version>.exe`: all apps. Setup looks for
-  the supported apps on your PC, marks each one "found" or "not found" and
-  ticks the found ones; change the ticks if you like. Only the ticked apps
-  appear in the tray menu.
-- `AI-Desktop-RTL-Companion-<App>-Setup-v<version>.exe`: a single app. Running
-  another single-app installer later adds that app to the same installation.
+- **`AI-Desktop-RTL-Companion-Setup-v<version>.exe`**: Unified Windows installer (includes all supported desktop apps and the `BrowserExtension\` folder). Setup looks for installed apps on your PC and lets you choose which ones to enable in the tray menu.
+- **`AI-Desktop-RTL-BrowserExtension-v<version>.zip`**: Standalone Manifest V3 extension package for Google Chrome, Microsoft Edge, and Mozilla Firefox.
+- **`AI-Desktop-RTL-Companion-Source-v<version>.zip`**: Matching GPL-3.0 source code archive for the release.
+- **`SHA256SUMS.txt`**: SHA-256 verification checksums for all files in the release.
 
 Setup installs for the current user only (no administrator rights) into
 `%LOCALAPPDATA%\Programs\AI Desktop RTL Companion`. The program is
@@ -128,8 +117,9 @@ Cline or T3 Tools. ChatGPT, Claude, Antigravity, Gemini, Hermes, OpenCode, Cline
 trademarks or names of their respective owners and are used here only to say
 which apps this tool works with.
 
-## Privacy and security
+## License, privacy, and security
 
-See [SECURITY.md](SECURITY.md). Third-party components:
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). This repository holds the
-installers and the user guide; the source code is not published.
+Licensed under the **GNU General Public License v3.0 (GPL-3.0)**; each release includes the matching `AI-Desktop-RTL-Companion-Source-v<version>.zip` archive and `SHA256SUMS.txt`. See [SECURITY.md](SECURITY.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for privacy, security, and third-party notices.
+
+### Built With AI Assistance
+This project was developed with assistance from **Antigravity (Neon)**, **Claude (Opus 5.5)**, and **ChatGPT (Sol 5.6, 6, 6.1, 6.2)**.

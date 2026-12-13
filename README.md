@@ -11,18 +11,18 @@ A Windows tray app (with a bundled MV3 Browser Extension for Chrome, Edge, and F
 
 If this tool helps you, please give this repository a ⭐ Star (top right of this page) so other Persian and Arabic speakers can find it.
 
-> **Status: v0.3.1.** Every app below was tested in real use on Windows 11. Please report anything that does not work (tray menu → *app* → **Report a problem...**).
+> **Status: v0.3.2.** Every app below was tested in real use on Windows 11. Please report anything that does not work (tray menu → *app* → **Report a problem...**).
 
 ## Supported apps
 
 | App | Install type that was tested | Last tested version | Notes |
 |---|---|---|---|
-| ChatGPT | Microsoft Store | 26.1201.5006.0 | Includes normal chats and ChatGPT Dot |
-| Claude | Microsoft Store | 18.35363.2.0 | Needs one click in Claude per session (below) |
-| Antigravity | Per-user installer | 2.38.0.0 | |
+| ChatGPT | Microsoft Store | 26.1209.5187.0 | Includes normal chats and ChatGPT Dot |
+| Claude | Microsoft Store | 19.9903.1.0 | Needs one click in Claude per session (below) |
+| Antigravity | Per-user installer | 2.40.0.0 | |
 | Hermes | Built from source | 0.23.5 | **Experimental**: the official installer's path is not yet verified |
-| OpenCode Desktop | Per-user installer | 2.4.1.0 | Official GUI plugin (`ai-desktop-rtl-opencode`) |
-| Cline Desktop | Per-user installer | 0.0.49 | Needs Windows UAC on (below) |
+| OpenCode Desktop | Per-user installer | 2.5.1.0 | Official GUI plugin (`ai-desktop-rtl-opencode`) |
+| Cline Desktop | Per-user installer | 0.0.51 | Needs Windows UAC on (below) |
 | T3 Code | Per-user installer | 0.1.13.0 | **Experimental**; see the security note below |
 
 Besides the tested install folders, the companion also looks in *Program Files*, in the app's entry in Windows *Installed apps* and at the running app. If an app is still "not found", choose *app → Set app location...* in the tray menu and pick its exe (the publisher is checked).
